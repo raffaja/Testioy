@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAYMENT BY RAFFSTR</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            padding: 30px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa36c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+        
+        .header p {
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        .payment-option {
+            background-color: #151515;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            border: 1px solid #252525;
+        }
+        
+        .payment-option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 165, 0, 0.1);
+            border-color: #ffa500;
+        }
+        
+        .payment-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(145deg, #ff6b6b, #ffa36c);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            font-size: 24px;
+        }
+        
+        .payment-details {
+            flex: 1;
+        }
+        
+        .payment-details h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: #ffa36c;
+        }
+        
+        .payment-details p {
+            font-size: 14px;
+            color: #ccc;
+        }
+        
+        .input-group {
+            margin: 25px 0;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #aaa;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #252525;
+            background-color: #151515;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #ffa36c;
+            box-shadow: 0 0 0 2px rgba(255, 163, 108, 0.2);
+        }
+        
+        .status {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            border-radius: 12px;
+            background-color: #151515;
+            display: none;
+        }
+        
+        .status-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+        
+        .processing {
+            color: #ffa36c;
+            border: 1px solid #ffa36c;
+        }
+        
+        .success {
+            color: #4cd964;
+            border: 1px solid #4cd964;
+        }
+        
+        .status h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .status p {
+            color: #ccc;
+            font-size: 14px;
+        }
+        
+        .whatsapp-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .instruction {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #151515;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #ccc;
+            border: 1px solid #252525;
+        }
+        
+        .instruction h3 {
+            color: #ffa36c;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .instruction ol {
+            padding-left: 20px;
+        }
+        
+        .instruction li {
+            margin-bottom: 8px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .process-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ffa36c);
+            color: white;
+        }
+        
+        .process-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .reset-btn {
+            background-color: #252525;
+            color: #ccc;
+        }
+        
+        .reset-btn:hover {
+            background-color: #353535;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>PAYMENT BY RAFFSTR</h1>
+            <p>Silakan pilih metode pembayaran dan masukkan nominal transfer</p>
+        </div>
+        
+        <div class="payment-option">
+            <div class="payment-icon">
+                <i class="fas fa-wallet"></i>
+            </div>
+            <div class="payment-details">
+                <h3>DANA</h3>
+                <p>083867468118 a.n Lip</p>
+            </div>
+        </div>
+        
+        <div class="payment-option">
+            <div class="payment-icon">
+                <i class="fab fa-google-wallet"></i>
+            </div>
+            <div class="payment-details">
+                <h3>GOPAY</h3>
+                <p>083893476377 a.n RAFFSTR</p>
+            </div>
+        </div>
+        
+        <div class="input-group">
+            <label for="amount">Masukkan Nominal (RP)</label>
+            <input type="number" id="amount" placeholder="Contoh: 50000">
+        </div>
+        
+        <div class="buttons">
+            <button class="btn process-btn" onclick="showProcessing()">Proses Pembayaran</button>
+            <button class="btn reset-btn" onclick="resetForm()">Reset</button>
+        </div>
+        
+        <div id="processingStatus" class="status processing">
+            <div class="status-icon">
+                <i class="fas fa-spinner fa-spin"></i>
+            </div>
+            <h3>Pembayaran Sedang Diproses</h3>
+            <p>Silakan selesaikan pembayaran Anda</p>
+        </div>
+        
+        <div id="successStatus" class="status success">
+            <div class="status-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Pembayaran Berhasil</h3>
+            <p>Terima kasih telah melakukan pembayaran</p>
+        </div>
+        
+        <a href="https://me.wa/6283893476377" class="whatsapp-button" target="_blank">
+            <i class="fab fa-whatsapp"></i> Kirim Bukti Transfer via WhatsApp
+        </a>
+        
+        <div class="instruction">
+            <h3>Instruksi Pembayaran:</h3>
+            <ol>
+                <li>Pilih metode pembayaran (DANA atau GOPAY)</li>
+                <li>Masukkan nominal pembayaran</li>
+                <li>Klik tombol "Proses Pembayaran"</li>
+                <li>Lakukan transfer sesuai nominal</li>
+                <li>Klik tombol WhatsApp untuk mengirim bukti transfer</li>
+            </ol>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; 2023 Payment Gateway - All rights reserved</p>
+        </div>
+    </div>
+
+    <script>
+        function showProcessing() {
+            const amount = document.getElementById('amount').value;
+            if (!amount || amount <= 0) {
+                alert('Mohon masukkan nominal pembayaran yang valid');
+                return;
+            }
+            
+            // Sembunyikan semua status terlebih dahulu
+            document.querySelectorAll('.status').forEach(el => {
+                el.style.display = 'none';
+            });
+            
+            // Tampilkan status processing
+            document.getElementById('processingStatus').style.display = 'block';
+            
+            // Setelah 3 detik, tampilkan status berhasil (simulasi)
+            setTimeout(() => {
+                document.getElementById('processingStatus').style.display = 'none';
+                document.getElementById('successStatus').style.display = 'block';
+            }, 3000);
+        }
+        
+        function resetForm() {
+            document.getElementById('amount').value = '';
+            document.querySelectorAll('.status').forEach(el => {
+                el.style.display = 'none';
+            });
+        }
+    </script>
+</body>
+</html>
